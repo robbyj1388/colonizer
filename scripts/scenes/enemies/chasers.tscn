@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dpu3v37vvk408"]
+
+[ext_resource type="Script" uid="uid://bsqy521f134hg" path="res://scripts/chasers.gd" id="1_qdymw"]
+[ext_resource type="Texture2D" uid="uid://dyrbxkogpvis" path="res://assets/PNG/Explosion/explosion00.png" id="2_a08v4"]
+[ext_resource type="Texture2D" uid="uid://cf4rd1lrdst03" path="res://assets/PNG/Explosion/explosion01.png" id="3_gsma3"]
+[ext_resource type="Texture2D" uid="uid://cjwsfh7ccuh8e" path="res://assets/PNG/Explosion/explosion02.png" id="4_o7h0o"]
+[ext_resource type="Texture2D" uid="uid://cpdl4owqtehq7" path="res://assets/PNG/Explosion/explosion03.png" id="5_858jf"]
+[ext_resource type="Texture2D" uid="uid://crtlb86506p32" path="res://assets/PNG/Explosion/explosion04.png" id="6_keu2q"]
+[ext_resource type="Texture2D" uid="uid://ba8gc8adn11xn" path="res://assets/PNG/Explosion/explosion05.png" id="7_4v0qm"]
+[ext_resource type="Texture2D" uid="uid://cd2cpd5msk33k" path="res://assets/PNG/Explosion/explosion06.png" id="8_7arnl"]
+[ext_resource type="Texture2D" uid="uid://d4brd8iscja73" path="res://assets/PNG/Explosion/explosion07.png" id="9_73lso"]
+[ext_resource type="Texture2D" uid="uid://bix0lslxyosxk" path="res://assets/PNG/Explosion/explosion08.png" id="10_8bxu0"]
+[ext_resource type="Texture2D" uid="uid://dn2k451maawd3" path="res://assets/PNG/ufoBlue.png" id="11_5ww1f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bvs4n"]
+radius = 19.23077
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0y7m"]
+atlas = ExtResource("11_5ww1f")
+region = Rect2(0, 0, 91, 91)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xuo18"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_a08v4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gsma3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_o7h0o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_858jf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_keu2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4v0qm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_7arnl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_73lso")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_8bxu0")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0y7m")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Chasers" type="Area2D" unique_id=1642656742 groups=["damage", "enemies"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_qdymw")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=313066289]
+scale = Vector2(0.78, 0.78)
+shape = SubResource("CircleShape2D_bvs4n")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=665923177]
+position = Vector2(-0.00010681152, 0)
+scale = Vector2(0.34999985, 0.34999985)
+sprite_frames = SubResource("SpriteFrames_xuo18")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.80852145
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

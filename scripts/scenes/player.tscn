@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bcekkbcbr0h7b"]
+
+[ext_resource type="Script" uid="uid://sr6bdgaybun" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://d2auaaytr0f6j" path="res://assets/PNG/playerShip1_blue.png" id="2_2gnfn"]
+[ext_resource type="PackedScene" uid="uid://bcu33hkqm725l" path="res://scenes/hurt_box.tscn" id="3_qhqgy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gudjc"]
+radius = 8.514693
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1723266142 groups=["player"]]
+collision_mask = 2
+script = ExtResource("1_g2els")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=215163124]
+position = Vector2(0, -38)
+
+[node name="PhysicalCollisionShape" type="CollisionShape2D" parent="." unique_id=1868070395]
+shape = SubResource("CircleShape2D_gudjc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=564368727]
+position = Vector2(-1.9073486e-06, 0)
+scale = Vector2(0.46969697, 0.52666664)
+texture = ExtResource("2_2gnfn")
+
+[node name="InputTimer" type="Timer" parent="." unique_id=1017776881]
+one_shot = true
+
+[node name="HurtBox" parent="." unique_id=1130179276 instance=ExtResource("3_qhqgy")]
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1478689654]
+scale = Vector2(1.5, 1.5)
+shape = SubResource("CircleShape2D_g2els")
+
+[connection signal="timeout" from="InputTimer" to="." method="_on_input_timer_timeout"]
+[connection signal="took_damage" from="HurtBox" to="." method="_on_hurt_box_took_damage"]

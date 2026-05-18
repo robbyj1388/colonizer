@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://nryirrhgn04n"]
+
+[ext_resource type="Script" uid="uid://73k2d0341hho" path="res://scripts/upgrade_station.gd" id="1_4nc2p"]
+[ext_resource type="Texture2D" uid="uid://rh1alrptdinf" path="res://assets/PNG/Parts/cockpitBlue_4.png" id="1_a7e7t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nhxoo"]
+radius = 23.0
+
+[node name="UpgradeStation" type="Area2D" unique_id=587483131 groups=["upgrade_station"]]
+script = ExtResource("1_4nc2p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1386510243]
+texture = ExtResource("1_a7e7t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=917891539]
+shape = SubResource("CircleShape2D_nhxoo")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

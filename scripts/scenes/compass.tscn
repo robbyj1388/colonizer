@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cv0oluugt6oh3"]
+
+[ext_resource type="Texture2D" uid="uid://c4aovy35kvbkx" path="res://assets/PNG/arrow.png" id="1_vggt3"]
+[ext_resource type="Script" uid="uid://df33gr3vkugcg" path="res://scripts/compass.gd" id="2_8a3he"]
+
+[node name="Compass" type="Node2D" unique_id=183405734]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1029436407]
+texture = ExtResource("1_vggt3")
+script = ExtResource("2_8a3he")

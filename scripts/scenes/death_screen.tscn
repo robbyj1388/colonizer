@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://clewbp2irb4ug"]
+
+[ext_resource type="FontFile" uid="uid://4mlq1peqra8e" path="res://fonts/PixelOperator8.ttf" id="1_mqh5l"]
+[ext_resource type="Texture2D" uid="uid://n3lvimmfifp0" path="res://assets/Backgrounds/blue.png" id="1_uyutr"]
+[ext_resource type="Script" uid="uid://uq8kvfy3g11l" path="res://scripts/retry_button.gd" id="2_7ns25"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uyutr"]
+
+[node name="DeathScreen" type="Node2D" unique_id=617721938]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1496854]
+position = Vector2(592, 326)
+zoom = Vector2(1.51, 1.51)
+
+[node name="Label" type="Label" parent="Camera2D" unique_id=174853787]
+offset_left = -81.0
+offset_top = -85.0
+offset_right = 84.0
+offset_bottom = -62.0
+theme_override_fonts/font = ExtResource("1_mqh5l")
+theme_override_font_sizes/font_size = 10
+text = "YOU DIED "
+label_settings = SubResource("LabelSettings_uyutr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Camera2D" unique_id=1506930764]
+offset_left = -56.0
+offset_top = -45.0
+offset_right = 56.0
+offset_bottom = -20.0
+script = ExtResource("2_7ns25")
+
+[node name="Label2" type="Label" parent="Camera2D/Button" unique_id=538599832]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 107.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_mqh5l")
+theme_override_font_sizes/font_size = 10
+text = "Retry?"
+label_settings = SubResource("LabelSettings_uyutr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=2041714581]
+z_index = -1
+scroll_offset = Vector2(18, 9)
+repeat_size = Vector2(256, 256)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=313023414]
+position = Vector2(446, 236)
+texture = ExtResource("1_uyutr")
+
+[connection signal="pressed" from="Camera2D/Button" to="Camera2D/Button" method="_on_pressed"]

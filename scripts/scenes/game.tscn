@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cxlyyderb7e2"]
+
+[ext_resource type="Script" uid="uid://ffkdgkeeo4w1" path="res://scripts/game.gd" id="1_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://dpu3v37vvk408" path="res://scenes/enemies/chasers.tscn" id="2_iywne"]
+[ext_resource type="PackedScene" uid="uid://bcekkbcbr0h7b" path="res://scenes/player.tscn" id="2_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://n3lvimmfifp0" path="res://assets/Backgrounds/blue.png" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://bn2ir8mu77h6j" path="res://scenes/enemies/shooters.tscn" id="3_p57ef"]
+[ext_resource type="Script" uid="uid://dgbq2wuekih8d" path="res://scripts/mob_path.gd" id="5_p57ef"]
+[ext_resource type="PackedScene" uid="uid://dc3nxgdjq0lxl" path="res://scenes/ui.tscn" id="6_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://cv0oluugt6oh3" path="res://scenes/compass.tscn" id="7_gee14"]
+[ext_resource type="PackedScene" uid="uid://nryirrhgn04n" path="res://scenes/upgrade_station.tscn" id="8_0tnpc"]
+
+[sub_resource type="Curve2D" id="Curve2D_lbhrr"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -548, -318, 0, 0, 0, 0, 515, -312, 0, 0, 0, 0, 528, 313, 0, 0, 0, 0, -542, 302, 0, 0, 0, 0, -546, -315)
+}
+point_count = 5
+
+[node name="Game" type="Node2D" unique_id=1031060696]
+position = Vector2(573, 339)
+script = ExtResource("1_lbhrr")
+
+[node name="UI" parent="." unique_id=2024184976 instance=ExtResource("6_u5sy4")]
+
+[node name="Player" parent="." unique_id=1421258704 instance=ExtResource("2_lnu2h")]
+z_index = 5
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=789969566]
+zoom = Vector2(0.915, 0.915)
+
+[node name="MobPath" type="Path2D" parent="Player/Camera2D" unique_id=524424437]
+position = Vector2(5.96653, 1.5610403)
+scale = Vector2(1.596654, 1.6244056)
+curve = SubResource("Curve2D_lbhrr")
+script = ExtResource("5_p57ef")
+enemies = Array[PackedScene]([ExtResource("2_iywne"), ExtResource("3_p57ef")])
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="Player/Camera2D/MobPath" unique_id=1157220777]
+position = Vector2(-548, -318)
+rotation = 0.005644343
+
+[node name="Timer" type="Timer" parent="Player/Camera2D/MobPath" unique_id=821664970]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1659826268]
+repeat_size = Vector2(256, 256)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1026548181]
+texture = ExtResource("2_yqjtg")
+
+[node name="Compass" parent="." unique_id=1029436407 instance=ExtResource("7_gee14")]
+position = Vector2(-462.00003, -161)
+rotation = 3.1415927
+scale = Vector2(0.37805676, 0.32567582)
+
+[node name="UpgradeStation" parent="." unique_id=587483131 instance=ExtResource("8_0tnpc")]
+position = Vector2(457, 115.00012)
+scale = Vector2(1.596654, 1.6244056)
+
+[connection signal="timeout" from="Player/Camera2D/MobPath/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Player/Camera2D/MobPath/Timer" to="Player/Camera2D/MobPath" method="_on_timer_timeout"]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dh3qkqrslqka"]
+
+[ext_resource type="Script" uid="uid://phprgk1xndgg" path="res://scripts/enemy_spawner.gd" id="1_devoi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_devoi"]
+radius = 3.3582282
+
+[node name="EnemySpawner" type="Node" unique_id=1814505248]
+script = ExtResource("1_devoi")
+
+[node name="Timer" type="Timer" parent="." unique_id=83204901]
+wait_time = 0.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=205360512]
+shape = SubResource("CircleShape2D_devoi")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

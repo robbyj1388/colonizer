@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bn2ir8mu77h6j"]
+
+[ext_resource type="Script" uid="uid://cffwgschmyeyg" path="res://scripts/shooters.gd" id="1_8qkb7"]
+[ext_resource type="Texture2D" uid="uid://dyrbxkogpvis" path="res://assets/PNG/Explosion/explosion00.png" id="2_0eanf"]
+[ext_resource type="Texture2D" uid="uid://cf4rd1lrdst03" path="res://assets/PNG/Explosion/explosion01.png" id="3_j7fum"]
+[ext_resource type="Texture2D" uid="uid://cjwsfh7ccuh8e" path="res://assets/PNG/Explosion/explosion02.png" id="4_s4fja"]
+[ext_resource type="Texture2D" uid="uid://cpdl4owqtehq7" path="res://assets/PNG/Explosion/explosion03.png" id="5_vg52m"]
+[ext_resource type="Texture2D" uid="uid://crtlb86506p32" path="res://assets/PNG/Explosion/explosion04.png" id="6_gcve1"]
+[ext_resource type="Texture2D" uid="uid://ba8gc8adn11xn" path="res://assets/PNG/Explosion/explosion05.png" id="7_aehwj"]
+[ext_resource type="Texture2D" uid="uid://cd2cpd5msk33k" path="res://assets/PNG/Explosion/explosion06.png" id="8_m2oxx"]
+[ext_resource type="Texture2D" uid="uid://d4brd8iscja73" path="res://assets/PNG/Explosion/explosion07.png" id="9_6halp"]
+[ext_resource type="Texture2D" uid="uid://bix0lslxyosxk" path="res://assets/PNG/Explosion/explosion08.png" id="10_jawg4"]
+[ext_resource type="Texture2D" uid="uid://epsd18d37bfr" path="res://assets/PNG/playerShip3_green.png" id="11_t5cam"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oxhu3"]
+radius = 19.23077
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rdqcf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0eanf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_j7fum")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s4fja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_vg52m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gcve1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_aehwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_m2oxx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_6halp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jawg4")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_t5cam")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Shooters" type="Area2D" unique_id=549970890 groups=["enemies"]]
+scale = Vector2(1.575, 1.575)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_8qkb7")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1813032155]
+scale = Vector2(0.78, 0.78)
+shape = SubResource("CircleShape2D_oxhu3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1933352477]
+position = Vector2(-0.00010681152, 0)
+scale = Vector2(0.34999985, 0.34999985)
+sprite_frames = SubResource("SpriteFrames_rdqcf")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1202192809]
+position = Vector2(0, -25)
+
+[node name="Timer" type="Timer" parent="." unique_id=1593426640]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
